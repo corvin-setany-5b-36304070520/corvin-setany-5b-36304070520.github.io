@@ -62,8 +62,8 @@
 
   var lang = "hu";
 
-  function track(name){
-    try { if (typeof window.fbq === "function") window.fbq("track", name); } catch(e){}
+  function track(name, params){
+    try { if (typeof window.fbq === "function") window.fbq("track", name, params || {}); } catch(e){}
   }
 
   /* magazinrács --------------------------------------------------- */
@@ -265,10 +265,16 @@
 
   document.getElementById("mailbtn").addEventListener("click", function(e){
     e.preventDefault();
-    track("Contact");
+    track("Contact", { content_category: "email", content_name: "mailbtn", lang: lang });
     openMail(buildMail());
   });
-  document.getElementById("callbtn").addEventListener("click", function(){ track("Contact"); });
+  /* minden telefonos link mérve: kapcsolati gomb, mobil dokk, lábléc */
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+    if (!a) return;
+    var hol = a.id ? a.id : (a.closest(".dock") ? "dock" : (a.closest("footer") ? "footer" : "tel"));
+    track("Contact", { content_category: "phone", content_name: hol, lang: lang });
+  });
 
   var TXT = {
     hu: { need: "Add meg a neved és legalább egy elérhetőséget.", ok: "A levél megnyílt a levelezőprogramodban, a szöveg a vágólapon is ott van.", okNoClip: "A levél megnyílt a levelezőprogramodban." },
@@ -284,7 +290,7 @@
     var mail = document.getElementById("f-email").value.trim();
     if (!name || (!phone && !mail)) { status.textContent = TXT[lang].need; return; }
     var m = buildMail();
-    track("Lead");
+    track("Lead", { content_category: "form", lang: lang });
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(m.body).then(function(){ status.textContent = TXT[lang].ok; },
                                                  function(){ status.textContent = TXT[lang].okNoClip; });
