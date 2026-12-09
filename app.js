@@ -1,48 +1,59 @@
 (function(){
   "use strict";
 
+  var LANGS = ["hu", "en", "zh"];
+  var HTML_LANG = { hu: "hu", en: "en", zh: "zh-Hans" };
+
   var SHOTS = [
-    {f:"nappali-1", hu:"Nappali a teraszajtóval", en:"Living room with the terrace door"},
-    {f:"nappali-2", hu:"Nappali, étkező, előszoba és konyha egy térben", en:"Living room, dining area, hall and kitchen in one space"},
-    {f:"nappali-3", hu:"Sarokkanapé a nappaliban", en:"Corner sofa in the living room"},
-    {f:"nappali-4", hu:"Dohányzóasztal a nappaliban", en:"Coffee table in the living room"},
-    {f:"eloszoba-1", hu:"Előszoba tükrös beépített szekrénnyel", en:"Entrance hall with a mirrored fitted wardrobe", tall:true},
-    {f:"konyha-1", hu:"Konyha az étkező felől", en:"The kitchen seen from the dining area", tall:true},
-    {f:"konyha-2", hu:"Kétoldalas konyha páraelszívóval és mikrohullámú sütővel", en:"Two sided kitchen with extractor hood and microwave"},
-    {f:"konyha-3", hu:"AEG sütő és főzőlap", en:"AEG oven and hob"},
-    {f:"konyha-4", hu:"Mosogató a konyhában", en:"The kitchen sink"},
-    {f:"szoba-1", hu:"Hálószoba nagy ablakokkal", en:"Bedroom with large windows"},
-    {f:"szoba-2", hu:"Hálószoba tükrös gardróbszekrénnyel", en:"Bedroom with a mirrored wardrobe"},
-    {f:"szoba-3", hu:"Beépített szekrénysor és komód a hálóban", en:"Fitted wardrobe wall and chest of drawers in the bedroom"},
-    {f:"szoba-4", hu:"Franciaágy a hálóban", en:"Double bed in the bedroom"},
-    {f:"szoba-5", hu:"Függőlámpa a hálóban", en:"Pendant light in the bedroom"},
-    {f:"furdo-1", hu:"Kádas fürdőszoba zuhanyfallal", en:"Bathroom with tub and shower screen", tall:true},
-    {f:"furdo-2", hu:"Masszázskád, mosdó és tükör", en:"Whirlpool bath, washbasin and mirror"},
-    {f:"wc-1", hu:"Külön WC kézmosóval", en:"Separate WC with washbasin", tall:true},
-    {f:"terasz-1", hu:"A terasz, 11,09 m², bútorozva", en:"The terrace, 11.09 m², furnished", tall:true},
-    {f:"terasz-2", hu:"A terasz végigfut a lakás kertre néző oldalán", en:"The terrace runs along the garden side of the flat"},
-    {f:"terasz-3", hu:"A terasz a klímaburkolattal", en:"The terrace with the air conditioning enclosure"},
-    {f:"wpc-1", hu:"WPC teraszburkolat, gondozásmentes", en:"WPC terrace decking, maintenance free", tall:true},
-    {f:"kert-1", hu:"A belső kert a teraszról", en:"The inner garden from the terrace"},
-    {f:"kert-2", hu:"A belső kert tavasszal", en:"The inner garden in spring"},
-    {f:"haz-1", hu:"Tágas lift, küszöb nélkül a lakásajtóig", en:"A spacious lift, step free to the door", tall:true},
-    {f:"haz-2", hu:"Két lift szolgálja az épületet", en:"Two lifts serve the building"},
-    {f:"haz-3", hu:"Park Residence, a ház előtere", en:"Park Residence, the building lobby"},
-    {f:"haz-5", hu:"Az előtér az utca felől", en:"The lobby from the street side"},
-    {f:"haz-4", hu:"A ház a sétány felől, kávézókkal", en:"The building from the promenade, with cafés"},
-    {f:"setany-1", hu:"A Corvin sétány üzletekkel, száz méterre", en:"Corvin Promenade with its shops, a hundred metres away"},
-    {f:"setany-2", hu:"Fasor a sétányon", en:"The tree lined promenade"},
-    {f:"setany-6", hu:"A sétány a ház előtt", en:"The promenade in front of the building", tall:true},
-    {f:"setany-7", hu:"Üzletek és kerékpártárolók a sétányon", en:"Shops and bike racks on the promenade", tall:true},
-    {f:"setany-4", hu:"A negyed utcái", en:"The streets of the quarter", tall:true},
-    {f:"setany-3", hu:"Falfestmény a szomszéd utcában", en:"A mural in the next street"},
-    {f:"setany-5", hu:"Séta a Corvin negyedben", en:"A walk in the Corvin quarter", tall:true},
-    {f:"setany-8", hu:"A környék régi és új házai", en:"The old and new buildings of the area", tall:true}
+    {f:"nappali-1", hu:"Nappali a teraszajtóval", en:"Living room with the terrace door", zh:"客厅与露台门"},
+    {f:"nappali-2", hu:"Nappali, étkező, előszoba és konyha egy térben", en:"Living room, dining area, hall and kitchen in one space", zh:"客厅、餐厅、门厅与厨房连为一体"},
+    {f:"nappali-3", hu:"Sarokkanapé a nappaliban", en:"Corner sofa in the living room", zh:"客厅转角沙发"},
+    {f:"nappali-4", hu:"Dohányzóasztal a nappaliban", en:"Coffee table in the living room", zh:"客厅茶几"},
+    {f:"eloszoba-1", hu:"Előszoba tükrös beépített szekrénnyel", en:"Entrance hall with a mirrored fitted wardrobe", zh:"门厅，带镜面嵌入式衣柜"},
+    {f:"konyha-1", hu:"Konyha az étkező felől", en:"The kitchen seen from the dining area", zh:"从餐厅望向厨房"},
+    {f:"konyha-2", hu:"Kétoldalas konyha páraelszívóval és mikrohullámú sütővel", en:"Two sided kitchen with extractor hood and microwave", zh:"双排厨房，配抽油烟机和微波炉"},
+    {f:"konyha-3", hu:"AEG sütő és főzőlap", en:"AEG oven and hob", zh:"AEG 烤箱与灶台"},
+    {f:"konyha-4", hu:"Mosogató a konyhában", en:"The kitchen sink", zh:"厨房水槽"},
+    {f:"szoba-1", hu:"Hálószoba nagy ablakokkal", en:"Bedroom with large windows", zh:"带大窗的卧室"},
+    {f:"szoba-2", hu:"Hálószoba tükrös gardróbszekrénnyel", en:"Bedroom with a mirrored wardrobe", zh:"卧室，带镜面衣柜"},
+    {f:"szoba-3", hu:"Beépített szekrénysor és komód a hálóban", en:"Fitted wardrobe wall and chest of drawers in the bedroom", zh:"卧室内的嵌入式柜墙与五斗柜"},
+    {f:"szoba-4", hu:"Franciaágy a hálóban", en:"Double bed in the bedroom", zh:"卧室双人床"},
+    {f:"szoba-5", hu:"Függőlámpa a hálóban", en:"Pendant light in the bedroom", zh:"卧室吊灯"},
+    {f:"furdo-1", hu:"Kádas fürdőszoba zuhanyfallal", en:"Bathroom with tub and shower screen", zh:"带浴缸和淋浴屏的浴室"},
+    {f:"furdo-2", hu:"Masszázskád, mosdó és tükör", en:"Whirlpool bath, washbasin and mirror", zh:"按摩浴缸、洗手盆与镜子"},
+    {f:"wc-1", hu:"Külön WC kézmosóval", en:"Separate WC with washbasin", zh:"独立卫生间，带洗手盆"},
+    {f:"terasz-1", hu:"A terasz, 11,09 m², bútorozva", en:"The terrace, 11.09 m², furnished", zh:"露台，11.09 平方米，已布置家具"},
+    {f:"terasz-2", hu:"A terasz végigfut a lakás kertre néző oldalán", en:"The terrace runs along the garden side of the flat", zh:"露台沿公寓朝花园一侧延伸"},
+    {f:"terasz-3", hu:"A terasz a klímaburkolattal", en:"The terrace with the air conditioning enclosure", zh:"露台与空调外机罩"},
+    {f:"wpc-1", hu:"Gondozásmentes teraszburkolat", en:"Maintenance free terrace decking", zh:"免维护露台地板"},
+    {f:"kert-1", hu:"A belső kert a teraszról", en:"The inner garden from the terrace", zh:"从露台望向内部花园"},
+    {f:"kert-2", hu:"A belső kert tavasszal", en:"The inner garden in spring", zh:"春天的内部花园"},
+    {f:"haz-1", hu:"Tágas lift, küszöb nélkül a lakásajtóig", en:"A spacious lift, step free to the door", zh:"宽敞电梯，无门槛直达家门"},
+    {f:"haz-2", hu:"Két lift szolgálja az épületet", en:"Two lifts serve the building", zh:"楼内设两部电梯"},
+    {f:"haz-3", hu:"Park Residence, a ház előtere", en:"Park Residence, the building lobby", zh:"Park Residence 大楼门厅"},
+    {f:"haz-5", hu:"Az előtér az utca felől", en:"The lobby from the street side", zh:"从街道一侧看门厅"},
+    {f:"haz-4", hu:"A ház a sétány felől, kávézókkal", en:"The building from the promenade, with cafés", zh:"从步行街看大楼，楼下有咖啡馆"},
+    {f:"setany-1", hu:"A Corvin sétány üzletekkel, száz méterre", en:"Corvin Promenade with its shops, a hundred metres away", zh:"百米外的科尔文步行街及商铺"},
+    {f:"setany-2", hu:"Fasor a sétányon", en:"The tree lined promenade", zh:"林荫步行街"},
+    {f:"setany-6", hu:"A sétány a ház előtt", en:"The promenade in front of the building", zh:"大楼前的步行街"},
+    {f:"setany-7", hu:"Üzletek és kerékpártárolók a sétányon", en:"Shops and bike racks on the promenade", zh:"步行街上的商铺与自行车停放架"},
+    {f:"setany-4", hu:"A negyed utcái", en:"The streets of the quarter", zh:"街区街道"},
+    {f:"setany-3", hu:"Falfestmény a szomszéd utcában", en:"A mural in the next street", zh:"邻街的壁画"},
+    {f:"setany-5", hu:"Séta a Corvin negyedben", en:"A walk in the Corvin quarter", zh:"漫步科尔文街区"},
+    {f:"setany-8", hu:"A környék régi és új házai", en:"The old and new buildings of the area", zh:"周边的新旧建筑"}
+  ];
+
+  /* a magazinrács képei: [SHOTS index, méretosztály] */
+  var MOSAIC = [
+    [1,"s1"], [17,"s2"],
+    [6,"s3"], [10,"s3"], [15,"s3"],
+    [22,"s4"], [28,"s4"],
+    [11,"s3"], [25,"s3"], [29,"s3"]
   ];
 
   var PLANS = [
-    {f:"alaprajz-most", hu:"Ahogy most használjuk a lakást", en:"How we use the flat today"},
-    {f:"alaprajz-terv", hu:"Három önálló szobaként", en:"As three separate rooms"}
+    {f:"alaprajz-most", hu:"Ma: egy tágas háló a két szoba összenyitásával", en:"Today: one generous bedroom, two rooms joined", zh:"现状：两间卧室打通为一间"},
+    {f:"alaprajz-terv", hu:"Két hálóval: a válaszfal visszaépítésével", en:"With two bedrooms: the partition rebuilt", zh:"两间卧室：重建隔墙"}
   ];
 
   var MAIL_USER = "balazs.csaba";
@@ -50,45 +61,48 @@
   function mailAddress(){ return MAIL_USER + "@" + MAIL_HOST; }
 
   var lang = "hu";
-  var strip = document.getElementById("strip");
 
   function track(name){
     try { if (typeof window.fbq === "function") window.fbq("track", name); } catch(e){}
   }
 
-  /* gallery ------------------------------------------------------- */
-  SHOTS.forEach(function(s, i){
+  /* magazinrács --------------------------------------------------- */
+  var mosaic = document.getElementById("mosaic");
+  MOSAIC.forEach(function(m){
+    var i = m[0], s = SHOTS[i];
     var fig = document.createElement("figure");
-    if (s.tall) fig.className = "tall";
+    fig.className = m[1];
     var btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "shot";
     btn.setAttribute("data-i", String(i));
     var img = document.createElement("img");
     img.src = "img/" + s.f + ".jpg";
     img.srcset = "img/" + s.f + "-sm.jpg 800w, img/" + s.f + ".jpg 1600w";
-    img.sizes = s.tall ? "(max-width: 900px) 58vw, 420px" : "(max-width: 900px) 90vw, 860px";
+    img.sizes = (m[1] === "s1") ? "(max-width: 760px) 92vw, 800px" : "(max-width: 760px) 46vw, 600px";
     img.alt = s.hu;
-    img.loading = i < 2 ? "eager" : "lazy";
+    img.setAttribute("data-shotalt", String(i));
+    img.loading = "lazy";
     img.decoding = "async";
     btn.appendChild(img);
-    var cap = document.createElement("figcaption");
-    var b = document.createElement("b");
-    b.textContent = (i + 1) + " / " + SHOTS.length;
-    var sp = document.createElement("span");
-    sp.textContent = s.hu;
-    sp.setAttribute("data-shotcap", String(i));
-    cap.appendChild(b);
-    cap.appendChild(sp);
+    var n = document.createElement("span");
+    n.className = "n";
+    n.textContent = String(i + 1);
     fig.appendChild(btn);
-    fig.appendChild(cap);
-    strip.appendChild(fig);
+    fig.appendChild(n);
+    mosaic.appendChild(fig);
   });
 
-  /* language ------------------------------------------------------ */
+  /* nyelv --------------------------------------------------------- */
+  var ALL_LABEL = {
+    hu: "Mind a " + SHOTS.length + " kép",
+    en: "All " + SHOTS.length + " photos",
+    zh: "全部 " + SHOTS.length + " 张照片"
+  };
+
   function setLang(next){
+    if (LANGS.indexOf(next) < 0) next = "hu";
     lang = next;
-    document.documentElement.setAttribute("lang", next);
+    document.documentElement.setAttribute("lang", HTML_LANG[next]);
     var nodes = document.querySelectorAll("[data-hu]");
     for (var i = 0; i < nodes.length; i++){
       var v = nodes[i].getAttribute("data-" + next);
@@ -96,19 +110,22 @@
     }
     var ta = document.getElementById("f-msg");
     ta.placeholder = ta.getAttribute("data-ph-" + next) || "";
-    var caps = document.querySelectorAll("[data-shotcap]");
-    for (var j = 0; j < caps.length; j++){
-      caps[j].textContent = SHOTS[+caps[j].getAttribute("data-shotcap")][next];
+    var alts = document.querySelectorAll("[data-shotalt]");
+    for (var j = 0; j < alts.length; j++){
+      alts[j].alt = SHOTS[+alts[j].getAttribute("data-shotalt")][next];
     }
-    document.getElementById("lang-hu").setAttribute("aria-pressed", String(next === "hu"));
-    document.getElementById("lang-en").setAttribute("aria-pressed", String(next === "en"));
-    try { history.replaceState(null, "", next === "en" ? "?lang=en" : location.pathname); } catch(e){}
+    document.getElementById("allphotos-t").textContent = ALL_LABEL[next];
+    LANGS.forEach(function(l){
+      document.getElementById("lang-" + l).setAttribute("aria-pressed", String(l === next));
+    });
+    try { history.replaceState(null, "", next === "hu" ? location.pathname + location.hash : "?lang=" + next + location.hash); } catch(e){}
     if (openList) showCap();
   }
-  document.getElementById("lang-hu").addEventListener("click", function(){ setLang("hu"); });
-  document.getElementById("lang-en").addEventListener("click", function(){ setLang("en"); });
+  LANGS.forEach(function(l){
+    document.getElementById("lang-" + l).addEventListener("click", function(){ setLang(l); });
+  });
 
-  /* lightbox ------------------------------------------------------ */
+  /* nagyító ------------------------------------------------------- */
   var lb = document.getElementById("lb");
   var lbImg = document.getElementById("lb-img");
   var lbCap = document.getElementById("lb-cap");
@@ -118,7 +135,7 @@
 
   function showCap(){
     if (!openList) return;
-    lbCap.textContent = (open + 1) + " / " + openList.length + "  ·  " + openList[open][lang];
+    lbCap.textContent = (open + 1) + " / " + openList.length + "   " + openList[open][lang];
   }
   function openAt(list, i){
     openList = list;
@@ -137,11 +154,15 @@
     document.body.style.overflow = "";
     if (lastFocus) lastFocus.focus();
   }
-  strip.addEventListener("click", function(e){
-    var t = e.target.closest ? e.target.closest("button.shot") : null;
+  mosaic.addEventListener("click", function(e){
+    var t = e.target.closest ? e.target.closest("button[data-i]") : null;
     if (!t) return;
     lastFocus = t;
     openAt(SHOTS, +t.getAttribute("data-i"));
+  });
+  document.getElementById("allphotos").addEventListener("click", function(e){
+    lastFocus = e.currentTarget;
+    openAt(SHOTS, 0);
   });
   var planImgs = document.querySelectorAll("[data-plan]");
   for (var p = 0; p < planImgs.length; p++){
@@ -160,10 +181,30 @@
     else if (e.key === "ArrowRight") openAt(openList, open + 1);
     else if (e.key === "ArrowLeft") openAt(openList, open - 1);
   });
+  var tx = null;
+  lb.addEventListener("touchstart", function(e){ tx = e.touches[0].clientX; }, {passive:true});
+  lb.addEventListener("touchend", function(e){
+    if (tx === null || !openList) return;
+    var dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 50) openAt(openList, open + (dx < 0 ? 1 : -1));
+    tx = null;
+  });
 
-  /* hero video ---------------------------------------------------- */
+  /* hero videó ---------------------------------------------------- */
+  /* menü (mobil) --------------------------------------------------- */
+  var mb = document.getElementById("menubtn"), nav = document.getElementById("mainnav");
+  function setMenu(o){ nav.classList.toggle("open", o); mb.setAttribute("aria-expanded", String(o)); }
+  mb.addEventListener("click", function(){ setMenu(!nav.classList.contains("open")); });
+  nav.addEventListener("click", function(e){ if (e.target.closest("a")) setMenu(false); });
+
+  /* hero videó: csak széles kijelzőn és nem adattakarékos módban --- */
   var hv = document.getElementById("herovid");
+  var conn = navigator.connection || {};
+  var wide = window.matchMedia && window.matchMedia("(min-width: 761px)").matches;
+  if (hv && (!wide || conn.saveData)) { hv.parentNode.removeChild(hv); hv = null; }
   if (hv) {
+    hv.src = hv.getAttribute("data-src");
+    hv.addEventListener("playing", function(){ hv.classList.add("on"); });
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       hv.removeAttribute("autoplay");
@@ -182,17 +223,16 @@
     }
   }
 
-  /* videos bemutato, YouTube beagyazas kattintasra ----------------- */
+  /* YouTube beágyazás kattintásra --------------------------------- */
   var YT_ID = "0qIZ1gq6-OM";
+  var YT_HL = { hu: "&hl=hu", en: "&hl=en&cc_lang_pref=en&cc_load_policy=1", zh: "&hl=zh-CN&cc_lang_pref=en&cc_load_policy=1" };
   var yt = document.getElementById("ytplay");
   if (yt) {
     yt.addEventListener("click", function(){
       var p = yt.parentNode;
-      var q = "autoplay=1&rel=0&playsinline=1&modestbranding=1" +
-              (lang === "en" ? "&hl=en&cc_lang_pref=en&cc_load_policy=1" : "&hl=hu");
       var f = document.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + YT_ID + "?" + q;
-      f.title = lang === "en" ? "Video tour of the apartment" : "Videós bemutató a lakásról";
+      f.src = "https://www.youtube-nocookie.com/embed/" + YT_ID + "?autoplay=1&rel=0&playsinline=1&modestbranding=1" + YT_HL[lang];
+      f.title = { hu: "Videós bemutató a lakásról", en: "Video tour of the flat", zh: "公寓视频导览" }[lang];
       f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
       f.setAttribute("allowfullscreen", "");
       f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
@@ -203,43 +243,37 @@
     });
   }
 
-  /* contact ------------------------------------------------------- */
+  /* kapcsolat ----------------------------------------------------- */
+  var MAILTXT = {
+    hu: { sub: "Érdeklődés: Corvin sétány lakás", n: "Név", p: "Telefon", m: "E-mail", t: "Üzenet" },
+    en: { sub: "Enquiry: Corvin Promenade flat", n: "Name", p: "Phone", m: "Email", t: "Message" },
+    zh: { sub: "咨询：Corvin sétány 公寓", n: "姓名", p: "电话", m: "电子邮箱", t: "留言" }
+  };
   function buildMail(){
-    var name = document.getElementById("f-name").value.trim();
-    var phone = document.getElementById("f-phone").value.trim();
-    var mail = document.getElementById("f-email").value.trim();
-    var msg = document.getElementById("f-msg").value.trim();
-    var L = lang === "hu"
-      ? { sub: "Érdeklődés: Corvin sétány lakás", n: "Név", p: "Telefon", m: "E-mail", t: "Üzenet" }
-      : { sub: "Enquiry: Corvin Promenade apartment", n: "Name", p: "Phone", m: "Email", t: "Message" };
-    var body = L.n + ": " + (name || "-") + "\n" +
-               L.p + ": " + (phone || "-") + "\n" +
-               L.m + ": " + (mail || "-") + "\n\n" +
-               L.t + ":\n" + (msg || "-") + "\n";
+    var L = MAILTXT[lang];
+    var v = function(id){ return document.getElementById(id).value.trim() || "-"; };
+    var body = L.n + ": " + v("f-name") + "\n" +
+               L.p + ": " + v("f-phone") + "\n" +
+               L.m + ": " + v("f-email") + "\n\n" +
+               L.t + ":\n" + v("f-msg") + "\n";
     return { subject: L.sub, body: body };
+  }
+  function openMail(m){
+    window.location.href = "mailto:" + mailAddress() +
+      "?subject=" + encodeURIComponent(m.subject) + "&body=" + encodeURIComponent(m.body);
   }
 
   document.getElementById("mailbtn").addEventListener("click", function(e){
     e.preventDefault();
-    var m = buildMail();
     track("Contact");
-    window.location.href = "mailto:" + mailAddress() +
-      "?subject=" + encodeURIComponent(m.subject) + "&body=" + encodeURIComponent(m.body);
+    openMail(buildMail());
   });
-
   document.getElementById("callbtn").addEventListener("click", function(){ track("Contact"); });
 
   var TXT = {
-    hu: {
-      need: "Add meg a neved és legalább egy elérhetőséget.",
-      ok: "A levél megnyílt a levelezőprogramodban, a szöveg a vágólapon is ott van.",
-      okNoClip: "A levél megnyílt a levelezőprogramodban."
-    },
-    en: {
-      need: "Please give your name and at least one way to reach you.",
-      ok: "The email opened in your mail app and the text is on the clipboard too.",
-      okNoClip: "The email opened in your mail app."
-    }
+    hu: { need: "Add meg a neved és legalább egy elérhetőséget.", ok: "A levél megnyílt a levelezőprogramodban, a szöveg a vágólapon is ott van.", okNoClip: "A levél megnyílt a levelezőprogramodban." },
+    en: { need: "Please give your name and at least one way to reach you.", ok: "The email opened in your mail app and the text is on the clipboard too.", okNoClip: "The email opened in your mail app." },
+    zh: { need: "请填写姓名，并至少留下一种联系方式。", ok: "邮件已在您的邮件程序中打开，内容也已复制到剪贴板。", okNoClip: "邮件已在您的邮件程序中打开。" }
   };
 
   document.getElementById("inq").addEventListener("submit", function(e){
@@ -248,29 +282,19 @@
     var name = document.getElementById("f-name").value.trim();
     var phone = document.getElementById("f-phone").value.trim();
     var mail = document.getElementById("f-email").value.trim();
-
-    if (!name || (!phone && !mail)) {
-      status.textContent = TXT[lang].need;
-      return;
-    }
-
+    if (!name || (!phone && !mail)) { status.textContent = TXT[lang].need; return; }
     var m = buildMail();
     track("Lead");
-
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(m.body).then(function(){
-        status.textContent = TXT[lang].ok;
-      }, function(){
-        status.textContent = TXT[lang].okNoClip;
-      });
+      navigator.clipboard.writeText(m.body).then(function(){ status.textContent = TXT[lang].ok; },
+                                                 function(){ status.textContent = TXT[lang].okNoClip; });
     } else {
       status.textContent = TXT[lang].okNoClip;
     }
-    window.location.href = "mailto:" + mailAddress() +
-      "?subject=" + encodeURIComponent(m.subject) + "&body=" + encodeURIComponent(m.body);
+    openMail(m);
   });
 
-  /* init ---------------------------------------------------------- */
-  var qs = new RegExp("[?&]lang=(hu|en)").exec(location.search);
+  /* indulás ------------------------------------------------------- */
+  var qs = /[?&]lang=(hu|en|zh)\b/.exec(location.search);
   setLang(qs ? qs[1] : "hu");
 })();
