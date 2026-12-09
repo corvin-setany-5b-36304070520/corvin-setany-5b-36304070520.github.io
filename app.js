@@ -225,7 +225,7 @@
 
   /* YouTube beágyazás kattintásra --------------------------------- */
   var YT_ID = "0qIZ1gq6-OM";
-  var YT_HL = { hu: "&hl=hu", en: "&hl=en&cc_lang_pref=en&cc_load_policy=1", zh: "&hl=zh-CN&cc_lang_pref=en&cc_load_policy=1" };
+  var YT_HL = { hu: "&hl=hu", en: "&hl=en&cc_lang_pref=en&cc_load_policy=1", zh: "&hl=zh-CN&cc_lang_pref=zh-Hans&cc_load_policy=1" };
   var yt = document.getElementById("ytplay");
   if (yt) {
     yt.addEventListener("click", function(){
