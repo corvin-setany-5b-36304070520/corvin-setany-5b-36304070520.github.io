@@ -350,6 +350,9 @@ form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .field input,.field textarea{font:inherit;font-size:1rem;padding:12px 14px;border:1px solid var(--ink-3);background:var(--paper);color:var(--ink);border-radius:0}
 .field input:focus,.field textarea:focus{outline:2px solid var(--ink);outline-offset:-1px;border-color:var(--ink)}
 .sent{font-family:var(--sans);font-size:.86rem;color:var(--accent);min-height:1.2em;margin:12px 0 4px}
+.csali{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#f-send:disabled{opacity:.55;cursor:default}
+.formnote a{color:inherit;text-underline-offset:3px;display:inline-block;padding:8px 0}
 .formnote{font-family:var(--sans);font-size:.78rem;color:var(--ink-3);margin:0}
 @media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
 @media (max-width:760px){.section{padding-block:52px}.folio{margin-bottom:22px}.cta-row .btn{flex:1}}
@@ -692,9 +695,11 @@ footer a{color:var(--paper)}
             <label for="f-msg" data-hu="Üzenet" data-en="Message" data-zh="留言">Üzenet</label>
             <textarea id="f-msg" name="message" rows="4" data-ph-hu="Mikor néznéd meg? Van kérdésed a lakásról?" data-ph-en="When would you like to view it? Any questions about the flat?" data-ph-zh="您希望何时看房？对公寓有什么问题吗？"></textarea>
           </div>
+          <div class="csali" aria-hidden="true"><label for="f-web">Web</label><input id="f-web" name="web" type="text" tabindex="-1" autocomplete="off"></div>
           <button class="btn solid" type="submit" id="f-send" data-hu="Üzenet küldése" data-en="Send message" data-zh="发送留言">Üzenet küldése</button>
           <p class="sent" id="f-status" role="status"></p>
-          <p class="formnote" data-hu="A gomb megnyitja a levelezőprogramod egy kész levéllel, és a szöveget a vágólapra is másolja. Ha inkább beszélnél, hívj a fenti számon." data-en="The button opens your mail app with the message ready, and copies the text to the clipboard as well. If you would rather talk, call the number above." data-zh="点击按钮将打开您的邮件程序并预填内容，同时复制到剪贴板。如需通话，请拨打上方电话。">A gomb megnyitja a levelezőprogramod egy kész levéllel, és a szöveget a vágólapra is másolja. Ha inkább beszélnél, hívj a fenti számon.</p>
+          <p class="formnote" data-hu="Az üzeneted közvetlenül a tulajdonoshoz érkezik. Ha inkább beszélnél, hívj a fenti számon." data-en="Your message goes straight to the owner. If you would rather talk, call the number above." data-zh="您的留言将直接发送给业主。如需通话，请拨打上方电话。">Az üzeneted közvetlenül a tulajdonoshoz érkezik. Ha inkább beszélnél, hívj a fenti számon.</p>
+          <p class="formnote"><a href="adatvedelem.html" data-hu="Adatkezelési tájékoztató" data-en="Privacy notice" data-zh="隐私声明">Adatkezelési tájékoztató</a></p>
         </form>
       </div>
     </div>
@@ -727,6 +732,6 @@ footer a{color:var(--paper)}
   <div class="cap" id="lb-cap"></div>
 </div>
 
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
