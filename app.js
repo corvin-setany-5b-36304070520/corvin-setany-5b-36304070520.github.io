@@ -276,28 +276,51 @@
     track("Contact", { content_category: "phone", content_name: hol, lang: lang });
   });
 
+  /* űrlap: közvetlen küldés, a levél a tulajdonoshoz érkezik */
+  var HOOK = "https://hook.eu1.make.com/rfpqvv6q6dexag2x4ifvnkwd4tw13nar";
   var TXT = {
-    hu: { need: "Add meg a neved és legalább egy elérhetőséget.", ok: "A levél megnyílt a levelezőprogramodban, a szöveg a vágólapon is ott van.", okNoClip: "A levél megnyílt a levelezőprogramodban." },
-    en: { need: "Please give your name and at least one way to reach you.", ok: "The email opened in your mail app and the text is on the clipboard too.", okNoClip: "The email opened in your mail app." },
-    zh: { need: "请填写姓名，并至少留下一种联系方式。", ok: "邮件已在您的邮件程序中打开，内容也已复制到剪贴板。", okNoClip: "邮件已在您的邮件程序中打开。" }
+    hu: { need: "Add meg a neved és legalább egy elérhetőséget.", wait: "Küldés...", ok: "Köszönöm, megkaptam az üzeneted. Hamarosan jelentkezem.", err: "Most nem sikerült elküldeni. Hívj a +36 30 407 0520 számon, vagy koppints az „E-mail írása” gombra." },
+    en: { need: "Please give your name and at least one way to reach you.", wait: "Sending...", ok: "Thank you, your message has arrived. I will get back to you soon.", err: "The message could not be sent. Please call +36 30 407 0520 or use the “Write an email” button." },
+    zh: { need: "请填写姓名，并至少留下一种联系方式。", wait: "正在发送……", ok: "谢谢，您的留言已收到，我会尽快与您联系。", err: "发送失败。请致电 +36 30 407 0520，或点击“发送邮件”。" }
   };
 
+  var sending = false;
   document.getElementById("inq").addEventListener("submit", function(e){
     e.preventDefault();
+    if (sending) return;
+    var form = this;
+    var val = function(id){ return document.getElementById(id).value.trim(); };
     var status = document.getElementById("f-status");
-    var name = document.getElementById("f-name").value.trim();
-    var phone = document.getElementById("f-phone").value.trim();
-    var mail = document.getElementById("f-email").value.trim();
+    var btn = document.getElementById("f-send");
+    var name = val("f-name"), phone = val("f-phone"), mail = val("f-email");
     if (!name || (!phone && !mail)) { status.textContent = TXT[lang].need; return; }
-    var m = buildMail();
-    track("Lead", { content_category: "form", lang: lang });
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(m.body).then(function(){ status.textContent = TXT[lang].ok; },
-                                                 function(){ status.textContent = TXT[lang].okNoClip; });
-    } else {
-      status.textContent = TXT[lang].okNoClip;
-    }
-    openMail(m);
+    /* csaliváltozó: ember nem látja, csak robot tölti ki */
+    if (val("f-web")) { status.textContent = TXT[lang].ok; form.reset(); return; }
+
+    sending = true;
+    btn.disabled = true;
+    status.textContent = TXT[lang].wait;
+    var data = new URLSearchParams();
+    data.set("nev", name.slice(0, 200));
+    data.set("telefon", phone.slice(0, 100));
+    data.set("email", mail.slice(0, 200));
+    data.set("uzenet", val("f-msg").slice(0, 4000));
+    data.set("nyelv", lang);
+    data.set("forras", "weboldal");
+    data.set("ellenor", "");
+    var done = function(){ sending = false; btn.disabled = false; clearTimeout(timer); };
+    var ctl = "AbortController" in window ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctl) ctl.abort(); }, 15000);
+    fetch(HOOK, { method: "POST", body: data, signal: ctl ? ctl.signal : undefined }).then(function(r){
+      if (!r.ok) throw new Error("status " + r.status);
+      done();
+      status.textContent = TXT[lang].ok;
+      form.reset();
+      track("Lead", { content_category: "form", lang: lang });
+    }).catch(function(){
+      done();
+      status.textContent = TXT[lang].err;
+    });
   });
 
   /* indulás ------------------------------------------------------- */
