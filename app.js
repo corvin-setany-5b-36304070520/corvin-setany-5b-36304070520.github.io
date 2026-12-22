@@ -119,6 +119,7 @@
       document.getElementById("lang-" + l).setAttribute("aria-pressed", String(l === next));
     });
     try { history.replaceState(null, "", next === "hu" ? location.pathname + location.hash : "?lang=" + next + location.hash); } catch(e){}
+    drawPrices();
     if (openList) showCap();
   }
   LANGS.forEach(function(l){
@@ -242,6 +243,43 @@
       track("ViewContent");
     });
   }
+
+  /* árak a sétányon: vonaldiagram, KSH ------------------------------ */
+  var PRICES = [[2016, 589, 1891, 5], [2017, 763, 2468, 10], [2018, 915, 2870, 9], [2019, 982, 3018, 17], [2020, 980, 2791, 21], [2021, 1116, 3113, 29], [2022, 1395, 3565, 40], [2023, 1507, 3946, 64], [2024, 1710, 4327, 77], [2025, 1914, 4810, 78]]; /* év, ezer Ft/m², euró/m², eladások száma */
+  var pc = document.getElementById("pricechart");
+  function grp(n, sep){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep); }
+  function drawPrices(){
+    if (!pc) return;
+    var eur = lang === "en", k = eur ? 2 : 1, sep = lang === "hu" ? "\u00a0" : ",";
+    var W = Math.max(280, pc.clientWidth), H = Math.round(Math.min(380, Math.max(230, W * .48)));
+    var L = 46, R = 26, T = 28, B = 28, max = eur ? 5000 : 2000, step = eur ? 1000 : 500, n = PRICES.length;
+    var x = function(i){ return L + (W - L - R) * i / (n - 1); }, y = function(v){ return T + (H - T - B) * (1 - v / max); };
+    var s = "", i, v;
+    for (v = 0; v <= max; v += step) s += '<line x1="' + L + '" x2="' + W + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#DCD5C8"/><text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + grp(v, sep) + '</text>';
+    var pts = PRICES.map(function(p, j){ return x(j) + "," + y(p[k]); }).join(" ");
+    s += '<polyline points="' + pts + '" fill="none" stroke="#2F4A3A" stroke-width="2.5" stroke-linejoin="round"/><line class="cross" y1="' + T + '" y2="' + (H - B) + '" stroke="#857E73" stroke-dasharray="3 3" visibility="hidden"/>';
+    for (i = 0; i < n; i++){
+      s += '<circle cx="' + x(i) + '" cy="' + y(PRICES[i][k]) + '" r="5" fill="#2F4A3A" stroke="#FBF9F4" stroke-width="2"/>';
+      if (W > 520 || i % 3 === 0) s += '<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="middle">' + PRICES[i][0] + '</text>';
+    }
+    var lab = function(j){ return (eur ? "\u20ac" : "") + grp(PRICES[j][k], sep); };
+    s += '<text class="v" x="' + (x(0) + 4) + '" y="' + (y(PRICES[0][k]) + 24) + '" text-anchor="start">' + lab(0) + '</text><text class="v" x="' + (x(n - 1) + 8) + '" y="' + (y(PRICES[n - 1][k]) - 13) + '" text-anchor="end">' + lab(n - 1) + '</text>';
+    var aria = { hu: "Az átlagos négyzetméterár 589 ezer forintról 1914 ezer forintra nőtt 2016 és 2025 között.", en: "The average price per square metre rose from 1,891 to 4,810 euros between 2016 and 2025.", zh: "2016年至2025年，每平方米均价从58.9万福林升至191.4万福林。" }[lang];
+    pc.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + aria + '">' + s + '</svg><div class="ptip"></div>';
+    var svg = pc.firstChild, tip = pc.lastChild, cross = svg.querySelector(".cross");
+    svg.addEventListener("pointermove", function(e){
+      var r = svg.getBoundingClientRect(), j = Math.max(0, Math.min(n - 1, Math.round(((e.clientX - r.left) / r.width * W - L) / (W - L - R) * (n - 1)))), p = PRICES[j];
+      cross.setAttribute("x1", x(j)); cross.setAttribute("x2", x(j)); cross.setAttribute("visibility", "visible");
+      var u = { hu: ["Ft/m²", "eladás"], en: ["HUF/m²", "sales"], zh: ["福林/㎡", "套成交"] }[lang];
+      tip.innerHTML = "<b>" + p[0] + "</b><br>" + grp(p[1] * 1000, sep) + " " + u[0] + "<br>" + grp(p[2], sep) + " €/m²<br>" + p[3] + " " + u[1];
+      var tw = tip.offsetWidth, th = tip.offsetHeight;
+      tip.style.left = Math.max(0, Math.min(W - tw, x(j) > W / 2 ? x(j) - tw - 14 : x(j) + 14)) + "px";
+      tip.style.top = Math.max(0, Math.min(H - th - B, y(p[k]) - th / 2)) + "px"; tip.style.opacity = 1;
+    });
+    svg.addEventListener("pointerleave", function(){ tip.style.opacity = 0; cross.setAttribute("visibility", "hidden"); });
+  }
+  var pw = 0;
+  window.addEventListener("resize", function(){ if (pc && pc.clientWidth !== pw){ pw = pc.clientWidth; drawPrices(); } });
 
   /* kapcsolat ----------------------------------------------------- */
   var MAILTXT = {

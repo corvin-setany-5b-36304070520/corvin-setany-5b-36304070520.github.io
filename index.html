@@ -328,6 +328,64 @@ table.rooms{width:100%;border-collapse:collapse;font-family:var(--sans);font-siz
 @media (max-width:860px){.loc{grid-template-columns:1fr}}
 @media (max-width:560px){.dir{columns:1}}
 
+/* ---------- árak a sétányon (v10) ---------- */
+.pricehook{display:flex;align-items:center;gap:12px;margin-top:14px;font-family:var(--sans);font-size:.86rem;font-weight:500;line-height:1.4;color:var(--accent);text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:4px;text-decoration-thickness:1px}
+.pricehook:hover{text-decoration-color:var(--accent)}
+.pricehook svg{flex:none;width:18px;height:18px}
+.pricehook span{flex:1}
+#arak{scroll-margin-top:96px}
+.prices .article-head h2{font-size:clamp(2.1rem,4vw,3.4rem)}
+.keynums{list-style:none;margin:0 0 clamp(32px,4vw,52px);padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--rule)}
+.keynums li{padding:22px 24px;border-left:1px solid var(--hair)}
+.keynums li:first-child{border-left:0;padding-left:0}
+.keynums b,.prices .standfirst,.example dd{font-optical-sizing:none;font-variation-settings:'opsz' 11}
+.keynums b{display:block;font-family:var(--disp);font-weight:500;font-size:clamp(2.4rem,4.6vw,3.8rem);line-height:1.05;color:var(--accent);font-variant-numeric:lining-nums}
+.keynums span{display:block;margin-top:8px;font-size:.92em;line-height:1.45;color:var(--ink-2);max-width:32ch}
+.price-grid{display:grid;grid-template-columns:8fr 4fr;gap:clamp(24px,4vw,56px);align-items:start}
+.chartfig{margin:0;min-width:0}
+.ch-t{font-family:var(--sans);font-size:.84rem;font-weight:600;margin-bottom:10px}
+.pricechart{position:relative;width:100%}
+.pricechart svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.pricechart text{font-family:var(--sans);font-size:12.5px;fill:var(--ink-2)}
+.pricechart text.v{paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round;font-size:14px;font-weight:600;fill:var(--ink)}
+.ptip{position:absolute;top:0;left:0;pointer-events:none;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:.8rem;line-height:1.4;padding:8px 11px;white-space:nowrap;opacity:0;transition:opacity .12s}
+.ptip b{font-weight:600}
+.example dl{margin:0}
+.example dl>div{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--hair)}
+.example dl>div:last-child{border-bottom:0}
+.example dt{font-family:var(--sans);font-size:.88rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.example dd{margin:0;font-family:var(--disp);font-size:1.4rem;line-height:1.1;font-variant-numeric:lining-nums}
+.example p{font-size:.84em;line-height:1.5;color:var(--ink-2);margin:12px 0 6px}
+.tblwrap{margin-top:clamp(32px,4vw,48px)}
+.ptable{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.92rem;font-variant-numeric:tabular-nums}
+.ptable th,.ptable td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--hair)}
+.ptable th:first-child{text-align:left;padding-left:0}
+.ptable thead th{font-size:.76rem;font-weight:600;line-height:1.3;color:var(--ink-2);vertical-align:bottom;border-bottom:1px solid var(--rule)}
+.ptable tbody th{font-weight:500}
+.ptable .b{font-weight:600}
+.ptable tr.now th,.ptable tr.now td{background:var(--accent-soft);border-bottom-color:var(--rule)}
+.ptable tr.now th{padding-left:8px}
+.ptable .ref{color:var(--ink-2)}
+.ptable .ref[colspan]{text-align:center}
+.pnotes{margin-top:20px;font-size:.88em;line-height:1.6;color:var(--ink-2);max-width:78ch}
+.pnotes p{margin:0 0 4px}
+@media (max-width:860px){.price-grid{grid-template-columns:1fr}}
+@media (max-width:720px){
+  .pricehook{margin-top:8px;font-size:.8rem;line-height:1.35;min-height:44px}
+  #arak{scroll-margin-top:76px}
+  .keynums{grid-template-columns:1fr}
+  .keynums li{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;padding:14px 0;border-left:0;border-top:1px solid var(--hair)}
+  .keynums li:first-child{border-top:0}
+  .keynums b{font-size:2.2rem}.keynums span{margin-top:0}
+  .ptable .w{display:none}
+  .ptable{font-size:.77rem}.ptable th,.ptable td{padding:9px 2px}.ptable thead th{font-size:.66rem}
+  .ptable tr.now th{padding-left:3px}
+  .ptable th:nth-child(3),.ptable td:nth-child(3){padding-left:8px}
+}
+@media (max-width:430px){:lang(en) .mark i{display:none}}
+@media (max-width:370px){.ptable{font-size:.7rem}}
+@media (max-width:720px) and (max-height:720px){.cover .media{height:30vh;min-height:180px}}
+
 /* ---------- kapcsolat ---------- */
 .contact{background:var(--tint);border-top:1px solid var(--rule)}
 .contact-grid{display:grid;grid-template-columns:6fr 6fr;gap:clamp(28px,5vw,72px)}
@@ -398,6 +456,7 @@ footer a{color:var(--paper)}
       <a href="#video" data-hu="Videó" data-en="Video" data-zh="视频">Videó</a>
       <a href="#alaprajz" data-hu="Alaprajz" data-en="Floor plan" data-zh="户型图">Alaprajz</a>
       <a href="#kornyek" data-hu="Környék" data-en="Location" data-zh="周边">Környék</a>
+      <a href="#arak" data-hu="Árak" data-en="Prices" data-zh="房价">Árak</a>
       <a href="#kapcsolat" data-hu="Kapcsolat" data-en="Contact" data-zh="联系">Kapcsolat</a>
     </nav>
     <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav"><span data-hu="Menü" data-en="Menu" data-zh="菜单">Menü</span></button>
@@ -426,6 +485,7 @@ footer a{color:var(--paper)}
     <div class="rubric" data-hu="Eladó lakás · Ötödik emelet" data-en="Flat for sale · Fifth floor" data-zh="公寓出售 · 五层">Eladó lakás · Ötödik emelet</div>
     <h1 data-hu="A Corvin sétány csendes oldala" data-en="The quiet side of Corvin Promenade" data-zh="科尔文步行街​安静的一面">A Corvin sétány csendes oldala</h1>
     <p class="lead" data-hu="Belső kertre néző, eredetileg háromszobás lakás egy 2017-ben épült házban. A sétány zaja nem ér fel idáig." data-en="A flat facing the inner garden, originally built with three rooms, in a building completed in 2017. The noise of the promenade does not reach this high." data-zh="位于2017年建成的楼宇中，朝向内部花园，原为三居室。步行街的喧嚣传不到这里。">Belső kertre néző, eredetileg háromszobás lakás egy 2017-ben épült házban. A sétány zaja nem ér fel idáig.</p>
+    <a class="pricehook" href="#arak"><span data-hu="2016 és 2025 között kilenc évből nyolcban emelkedtek itt a lakásárak. Forrás: KSH" data-en="Between 2016 and 2025, flat prices here rose in eight years out of nine. Source: KSH" data-zh="2016年至2025年，九年中有八年本街房价上涨。来源：KSH">2016 és 2025 között kilenc évből nyolcban emelkedtek itt a lakásárak. Forrás: KSH</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
     <div class="row">
       <div class="pricetag">
         <div class="k" data-hu="Irányár" data-en="Asking price" data-zh="要价">Irányár</div>
@@ -645,12 +705,64 @@ footer a{color:var(--paper)}
   </div>
 </section>
 
+<!-- ÁRAK -->
+<section class="section prices" id="arak" style="padding-top:0">
+  <div class="wrap">
+    <div class="folio">
+      <span class="rubric" data-hu="Árak a sétányon" data-en="Prices on the promenade" data-zh="步行街房价">Árak a sétányon</span>
+      <span class="no">06</span>
+    </div>
+    <div class="article-head">
+      <h2 data-hu="Egy utca, ahol lépésről lépésre emelkedtek az árak" data-en="A street where prices have risen step by step" data-zh="房价逐步上行的一条街">Egy utca, ahol lépésről lépésre emelkedtek az árak</h2>
+      <p class="standfirst" data-hu="Aki lakást vesz, annak az is fontos, mennyire tartja az értékét. A Corvin sétányon 2016 és 2025 között szinte minden évben emelkedett az átlagár, nem egyetlen kiugrással, hanem több lépésben. Ezek tényleges eladási árak a Központi Statisztikai Hivatal (KSH) adataiból." data-en="When you buy a home, it matters how well it holds its value. On Corvin Promenade the average price rose in almost every year between 2016 and 2025, not in one leap but step by step. These are actual sale prices from the Hungarian Central Statistical Office (KSH)." data-zh="购房时，房屋能否保值同样重要。2016年至2025年间，科尔文步行街的均价几乎每年都在上涨，不是一次性暴涨，而是逐步上行。以上为匈牙利中央统计局（KSH）的实际成交价数据。">Aki lakást vesz, annak az is fontos, mennyire tartja az értékét. A Corvin sétányon 2016 és 2025 között szinte minden évben emelkedett az átlagár, nem egyetlen kiugrással, hanem több lépésben. Ezek tényleges eladási árak a Központi Statisztikai Hivatal (KSH) adataiból.</p>
+    </div>
+    <ul class="keynums">
+      <li><b data-hu="8 / 9" data-en="8 / 9" data-zh="8 / 9">8 / 9</b><span data-hu="kilenc évből nyolcban nőtt az átlagár az előző évhez képest, 2020-ban pedig lényegében nem változott" data-en="in eight years out of nine the average price in euros rose on the year before; in 2020 it slipped by about 8%" data-zh="九年中有八年均价较上年上涨，2020年基本持平">kilenc évből nyolcban nőtt az átlagár az előző évhez képest, 2020-ban pedig lényegében nem változott</span></li>
+      <li><b data-hu="7 / 7" data-en="7 / 7" data-zh="7 / 7">7 / 7</b><span data-hu="bármelyik vásárlási évet nézed, három évvel később magasabb volt az átlagár, az infláció levonása után is" data-en="whichever year you start from, the average price was higher three years later, in euros and also above Hungarian inflation" data-zh="无论从哪一年算起，三年后的均价都更高，扣除通胀后依然如此">bármelyik vásárlási évet nézed, három évvel később magasabb volt az átlagár, az infláció levonása után is</span></li>
+      <li><b data-hu="+12%" data-en="+11%" data-zh="+12%">+12%</b><span data-hu="ennyivel nőtt az átlagár egyetlen év alatt, 2024-ről 2025-re, összesen 155 eladás alapján" data-en="growth of the average price in euros in one year, from 2024 to 2025, based on 155 sales in total" data-zh="2024年至2025年一年间的均价涨幅，共基于155笔成交">ennyivel nőtt az átlagár egyetlen év alatt, 2024-ről 2025-re, összesen 155 eladás alapján</span></li>
+    </ul>
+    <div class="price-grid">
+      <figure class="chartfig">
+        <div class="ch-t" data-hu="Átlagos négyzetméterár, ezer Ft" data-en="Average price per m², euros" data-zh="每平方米均价，千福林">Átlagos négyzetméterár, ezer Ft</div>
+        <div id="pricechart" class="pricechart"></div>
+        <figcaption data-hu="Használt lakások tényleges eladási átlagára a Corvin sétányon. Forrás: KSH Ingatlanadattár." data-en="Average actual sale price of resale flats on Corvin Promenade. Source: KSH property database; yearly average MNB exchange rates." data-zh="科尔文步行街二手公寓实际成交均价。来源：KSH 房产数据库。">Használt lakások tényleges eladási átlagára a Corvin sétányon. Forrás: KSH Ingatlanadattár.</figcaption>
+      </figure>
+      <aside class="box tint example">
+        <h3 data-hu="Három év alatt" data-en="Over three years" data-zh="三年间">Három év alatt</h3>
+        <p class="q" data-hu="Mennyivel volt magasabb az átlagár három évvel később?" data-en="How much higher was the average price in euros three years later?" data-zh="三年后均价上涨了多少？">Mennyivel volt magasabb az átlagár három évvel később?</p>
+        <dl><div><dt>2016 → 2019</dt><dd data-hu="+67%" data-en="+60%" data-zh="+67%">+67%</dd></div><div><dt>2017 → 2020</dt><dd data-hu="+28%" data-en="+13%" data-zh="+28%">+28%</dd></div><div><dt>2018 → 2021</dt><dd data-hu="+22%" data-en="+8%" data-zh="+22%">+22%</dd></div><div><dt>2019 → 2022</dt><dd data-hu="+42%" data-en="+18%" data-zh="+42%">+42%</dd></div><div><dt>2020 → 2023</dt><dd data-hu="+54%" data-en="+41%" data-zh="+54%">+54%</dd></div><div><dt>2021 → 2024</dt><dd data-hu="+53%" data-en="+39%" data-zh="+53%">+53%</dd></div><div><dt>2022 → 2025</dt><dd data-hu="+37%" data-en="+35%" data-zh="+37%">+37%</dd></div></dl>
+      </aside>
+    </div>
+    <div class="tblwrap">
+    <table class="ptable">
+      <thead><tr><th scope="col" data-hu="Év" data-en="Year" data-zh="年份">Év</th><th scope="col" data-hu="Ft/m²" data-en="HUF/m²" data-zh="福林/㎡">Ft/m²</th><th scope="col" data-hu="€/m²" data-en="€/m²" data-zh="欧元/㎡">€/m²</th><th scope="col" data-hu="Eladás" data-en="Sales" data-zh="成交量">Eladás</th><th scope="col" data-hu="Előző évhez" data-en="On the year, €" data-zh="较上年">Előző évhez</th><th scope="col" data-hu="2025‑ig" data-en="To 2025, €" data-zh="至2025年">2025‑ig</th><th scope="col" data-hu="Infláció felett" data-en="Above inflation" data-zh="超通胀">Infláció felett</th></tr></thead>
+      <tbody>
+<tr><th scope="row">2016</th><td class="b" data-hu="589 000" data-en="589,000" data-zh="589,000">589 000</td><td class="b" data-hu="1 891" data-en="1,891" data-zh="1,891">1 891</td><td>5</td><td class="ref" data-hu="kezdő" data-en="first" data-zh="起始">kezdő</td><td data-hu="+225%" data-en="+154%" data-zh="+225%">+225%</td><td>+89%</td></tr>
+<tr><th scope="row">2017</th><td class="b" data-hu="763 000" data-en="763,000" data-zh="763,000">763 000</td><td class="b" data-hu="2 468" data-en="2,468" data-zh="2,468">2 468</td><td>10</td><td data-hu="+30%" data-en="+30%" data-zh="+30%">+30%</td><td data-hu="+151%" data-en="+95%" data-zh="+151%">+151%</td><td>+49%</td></tr>
+<tr><th scope="row">2018</th><td class="b" data-hu="915 000" data-en="915,000" data-zh="915,000">915 000</td><td class="b" data-hu="2 870" data-en="2,870" data-zh="2,870">2 870</td><td>9</td><td data-hu="+20%" data-en="+16%" data-zh="+20%">+20%</td><td data-hu="+109%" data-en="+68%" data-zh="+109%">+109%</td><td>+28%</td></tr>
+<tr><th scope="row">2019</th><td class="b" data-hu="982 000" data-en="982,000" data-zh="982,000">982 000</td><td class="b" data-hu="3 018" data-en="3,018" data-zh="3,018">3 018</td><td>17</td><td data-hu="+7%" data-en="+5%" data-zh="+7%">+7%</td><td data-hu="+95%" data-en="+59%" data-zh="+95%">+95%</td><td>+23%</td></tr>
+<tr><th scope="row">2020</th><td class="b" data-hu="980 000" data-en="980,000" data-zh="980,000">980 000</td><td class="b" data-hu="2 791" data-en="2,791" data-zh="2,791">2 791</td><td>21</td><td data-hu="0%" data-en="−8%" data-zh="0%">0%</td><td data-hu="+95%" data-en="+72%" data-zh="+95%">+95%</td><td>+27%</td></tr>
+<tr><th scope="row">2021</th><td class="b" data-hu="1 116 000" data-en="1,116,000" data-zh="1,116,000">1 116 000</td><td class="b" data-hu="3 113" data-en="3,113" data-zh="3,113">3 113</td><td>29</td><td data-hu="+14%" data-en="+12%" data-zh="+14%">+14%</td><td data-hu="+72%" data-en="+55%" data-zh="+72%">+72%</td><td>+18%</td></tr>
+<tr><th scope="row">2022</th><td class="b" data-hu="1 395 000" data-en="1,395,000" data-zh="1,395,000">1 395 000</td><td class="b" data-hu="3 565" data-en="3,565" data-zh="3,565">3 565</td><td>40</td><td data-hu="+25%" data-en="+14%" data-zh="+25%">+25%</td><td data-hu="+37%" data-en="+35%" data-zh="+37%">+37%</td><td>+8%</td></tr>
+<tr><th scope="row">2023</th><td class="b" data-hu="1 507 000" data-en="1,507,000" data-zh="1,507,000">1 507 000</td><td class="b" data-hu="3 946" data-en="3,946" data-zh="3,946">3 946</td><td>64</td><td data-hu="+8%" data-en="+11%" data-zh="+8%">+8%</td><td data-hu="+27%" data-en="+22%" data-zh="+27%">+27%</td><td>+17%</td></tr>
+<tr><th scope="row">2024</th><td class="b" data-hu="1 710 000" data-en="1,710,000" data-zh="1,710,000">1 710 000</td><td class="b" data-hu="4 327" data-en="4,327" data-zh="4,327">4 327</td><td>77</td><td data-hu="+14%" data-en="+10%" data-zh="+14%">+14%</td><td data-hu="+12%" data-en="+11%" data-zh="+12%">+12%</td><td>+7%</td></tr>
+<tr class=now><th scope="row">2025</th><td class="b" data-hu="1 914 000" data-en="1,914,000" data-zh="1,914,000">1 914 000</td><td class="b" data-hu="4 810" data-en="4,810" data-zh="4,810">4 810</td><td>78</td><td data-hu="+12%" data-en="+11%" data-zh="+12%">+12%</td><td colspan="2" class="ref" data-hu="viszonyítási év" data-en="reference year" data-zh="基准年">viszonyítási év</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="pnotes">
+      <p data-hu="Az éves átlagot az is alakítja, hogy éppen milyen lakások cseréltek gazdát. 2016 és 2018 között évente legfeljebb 10 eladás szerepel az adatokban, ezért ezek az évek kevésbé pontosak. Az euróértékek az adott év átlagos MNB árfolyamával készültek, az infláció a KSH éves fogyasztóiár-indexe. A változások forintban értendők. 2026-ról utcaszintű adat még nincs; az OTP elemzése szerint országosan lassult a drágulás üteme." data-en="Yearly averages also depend on which flats happened to be sold. From 2016 to 2018 the data contain no more than 10 sales a year, so those years are less precise. Euro values use the average MNB exchange rate of each year; inflation is the KSH yearly consumer price index, and growth above inflation is measured in forints. There are no street level data for 2026 yet; according to OTP Bank, price growth slowed nationwide." data-zh="年度均价也受当年成交房源构成影响。2016年至2018年每年成交不超过10套，因此这些年份的数据精确度较低。欧元数值按各年度匈牙利央行（MNB）平均汇率换算，通胀数据为KSH年度消费者价格指数。涨跌幅以福林计。2026年的街道级数据尚未公布；据OTP银行分析，全国房价涨幅已放缓。">Az éves átlagot az is alakítja, hogy éppen milyen lakások cseréltek gazdát. 2016 és 2018 között évente legfeljebb 10 eladás szerepel az adatokban, ezért ezek az évek kevésbé pontosak. Az euróértékek az adott év átlagos MNB árfolyamával készültek, az infláció a KSH éves fogyasztóiár-indexe. A változások forintban értendők. 2026-ról utcaszintű adat még nincs; az OTP elemzése szerint országosan lassult a drágulás üteme.</p>
+      <p><a class="plainlink" href="https://www.ksh.hu/s/ingatlanadattar/adattar?year=2025&amp;ter=25405" target="_blank" rel="noopener" data-hu="KSH Ingatlanadattár, VIII. kerület" data-en="KSH property database, District VIII" data-zh="KSH 房产数据库，第八区">KSH Ingatlanadattár, VIII. kerület</a></p>
+    </div>
+  </div>
+</section>
+
 <!-- KAPCSOLAT -->
 <section class="section contact" id="kapcsolat">
   <div class="wrap">
     <div class="folio">
       <span class="rubric" data-hu="Kapcsolat" data-en="Contact" data-zh="联系方式">Kapcsolat</span>
-      <span class="no">06</span>
+      <span class="no">07</span>
     </div>
     <div class="contact-grid">
       <div>
@@ -732,6 +844,6 @@ footer a{color:var(--paper)}
   <div class="cap" id="lb-cap"></div>
 </div>
 
-<script src="app.js?v=8"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
